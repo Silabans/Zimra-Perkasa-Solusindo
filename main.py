@@ -6,14 +6,18 @@ def generate_seo_pages():
     # 1. Initialize Jinja2 Environment
     env = Environment(loader=FileSystemLoader('.'))
     template = env.get_template('template.html')
+    sitemap_template = env.get_template('sitemap_template.xml')
     
     # Create an output directory if it doesn't exist
     output_dir = 'dist'
     os.makedirs(output_dir, exist_ok=True)
+
+    product_list = []
     
     # 2. Read the product/location data
     with open('products.csv', mode='r', encoding='utf-8') as csv_file:
         reader = csv.DictReader(csv_file)
+        product_list = list(reader)
         
         for row in reader:
             # Create a clean, SEO-friendly URL slug (e.g., "m16-structural-bolts-manchester.html")
@@ -37,6 +41,13 @@ def generate_seo_pages():
                 out_file.write(html_output)
                 
             print(f"Generated: {filename}")
+
+    sitemap_output = sitemap_template.render(products=product_list)
+
+    with open("dist/sitemap.xml", 'w', encoding="utf-8") as out_file:
+        out_file.write(sitemap_output)
+
+
 
 if __name__ == "__main__":
     generate_seo_pages()

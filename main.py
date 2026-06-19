@@ -19,34 +19,33 @@ def generate_seo_pages():
         reader = csv.DictReader(csv_file)
         product_list = list(reader)
         
-        for row in reader:
-            # Create a clean, SEO-friendly URL slug (e.g., "m16-structural-bolts-manchester.html")
-            slug = row['target_keyword'].lower().replace(" ", "-")
-            filename = f"{slug}.html"
-            filepath = os.path.join(output_dir, filename)
+    for row in product_list:
+        # Create a clean, SEO-friendly URL slug (e.g., "m16-structural-bolts-manchester.html")
+        slug = row['target_keyword'].lower().replace(" ", "-")
+        filename = f"{slug}.html"
+        filepath = os.path.join(output_dir, filename)
+        
+        # Render the HTML using the CSV row details
+        html_output = template.render(
+            product_name=row['product_name'],
+            brand=row['brand'],
+            category=row['category'],
+            size=row['size'],
+            location=row['location'],
+            sku=row['sku'],
+            seller=slug
+        )
+        
+        # Write the file to disk
+        with open(filepath, 'w', encoding='utf-8') as out_file:
+            out_file.write(html_output)
             
-            # Render the HTML using the CSV row details
-            html_output = template.render(
-                product_name=row['product_name'],
-                brand=row['brand'],
-                category=row['category'],
-                size=row['size'],
-                location=row['location'],
-                sku=row['sku'],
-                seller=slug
-            )
-            
-            # Write the file to disk
-            with open(filepath, 'w', encoding='utf-8') as out_file:
-                out_file.write(html_output)
-                
-            print(f"Generated: {filename}")
+        print(f"Generated: {filename}")
 
     sitemap_output = sitemap_template.render(products=product_list)
 
     with open("dist/sitemap.xml", 'w', encoding="utf-8") as out_file:
         out_file.write(sitemap_output)
-
 
 
 if __name__ == "__main__":

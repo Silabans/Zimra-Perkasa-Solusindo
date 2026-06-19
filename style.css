@@ -142,6 +142,10 @@ ul li strong {
     transform: translateY(1px);
 }
 
+.separator {
+    margin-top: 4px
+}
+
 /* Responsive adjustments for phones */
 @media (max-width: 640px) {
     main {

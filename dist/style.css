@@ -100,7 +100,7 @@ ul li strong {
     padding: 2.5rem;
     text-align: center;
     box-shadow: 0 10px 15px -3px rgba(237, 137, 54, 0.1), 0 4px 6px -2px rgba(237, 137, 54, 0.05);
-    margin-top: 3rem;
+    margin: 3rem;
 }
 
 .cta-box h3 {
@@ -129,6 +129,7 @@ ul li strong {
     border-radius: 6px;
     transition: all 0.2s ease-in-out;
     box-shadow: 0 4px 6px rgba(237, 137, 54, 0.2);
+    margin-bottom: 16px;
 }
 
 .btn:hover {
@@ -139,6 +140,10 @@ ul li strong {
 
 .btn:active {
     transform: translateY(1px);
+}
+
+.separator {
+    margin-top: 4px
 }
 
 /* Responsive adjustments for phones */

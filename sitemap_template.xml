@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Homepage -->
   <url>
-      <loc>https://zimra-solusindo.pages.dev/</loc>
+      <loc>https://zimra-perkasa-solusindo.pages.dev/</loc>
       <priority>1.0</priority>
   </url>
   <!-- Programmatic Product Pages (Repeat for all 50+) -->
   {% for product in products %}
   <url>
-      <loc>https://zimra-solusindo.pages.dev/{{ product.target_keyword.lower().replace(' ', '-') }}.html</loc>
+      <loc>https://zimra-perkasa-solusindo.pages.dev/{{ product.target_keyword.lower().replace(' ', '-') }}.html</loc>
       <priority>0.8</priority>
   </url>
   {% endfor %}

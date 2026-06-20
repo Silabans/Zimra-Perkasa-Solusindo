@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zimra-perkasa-solusindo.pages.dev/sitemap.xml

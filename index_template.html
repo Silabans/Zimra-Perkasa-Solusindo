@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2B Industrial Fasteners & Power Tools Supply | Zimra Perkasa Solusindo</title>
+    <meta name="description" content="Commercial supply and procurement solutions for heavy-duty fasteners, Hilti power tools, and industrial tool inserts. Fast regional delivery.">
+    <meta name="google-site-verification" content="uRrlleryixYuIscEq81WXbVzEwnyVfcAtr1os4-m8l0" />
+    <link rel="stylesheet" href="index_style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">PT. Zimra Perkasa Solusindo</div>
+            <nav class="nav-links">
+                <a href="#directories">Product Directories</a>
+                <a href="#how-it-works">How We Work</a>
+                <a href="https://wa.me/yourwhatsappnumber" class="nav-cta">Direct Quote</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            <h1>Commercial-Grade Construction Supply, Delivered Directly To Site</h1>
+            <p>We streamline procurement for contractors and engineering firms. Get bulk rates on premium fasteners, power tools, and specialized inserts without the retail markup friction.</p>
+            <div class="hero-actions">
+                <a href="#directories" class="btn btn-primary">Browse Regional Stock</a>
+                <a href="https://wa.me/6583163439?text=Hi,%20I've%20got%20a%20Bill%20of%20Quantities%20ready%20for%20a%20quote." class="btn btn-secondary">Submit Bill of Quantities (BOQ)</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="features">
+        <div class="section-container">
+            <div class="feature-card">
+                <div class="icon">🚀</div>
+                <h3>Rapid Turnaround</h3>
+                <p>We pass orders directly to dedicated freight couriers immediately upon commercial verification. No warehouse delays.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📦</div>
+                <h3>Phase Kitting</h3>
+                <p>Need specific drills, anchor rods, and epoxies for a single foundational setup? We bundle your requirements completely.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📉</div>
+                <h3>B2B Pricing</h3>
+                <p>Our direct relationships with industrial producers mean we scale down markups heavily for bulk orders.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="directories" class="directories-section">
+        <div class="section-container">
+            <h2>Active Regional Procurement Hubs</h2>
+            <p class="section-subtitle">Select your nearest regional construction hub to view catalog items and immediate delivery availability.</p>
+            
+            <div class="directory-grid">
+                <div class="category-group">
+                    <h3> Consumables </h3>
+                    <ul class="link-list">
+                        {% for consumable in consumables %}
+                        <li>
+                            <a href= {{ consumable[1] }}>{{ consumable[0] }}</a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+
+                <div class="category-group">
+                    <h3> Power Tools </h3>
+                    <ul class="link-list">
+                        {% for powertool in powertools %}
+                        <li>
+                            <a href= {{ powertool[1] }}>{{ powertool[0] }}</a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+
+                <div class="category-group">
+                    <h3> Fastening Systems </h3>
+                    <ul class="link-list">
+                        {% for fastening in fastenings %}
+                        <li>
+                            <a href= {{ fastening[1] }}>{{ fastening[0] }}</a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="seo-note">
+                <p>Showing prominent entries. System auto-indexes 50+ localized variants across major industrial development regions daily.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 PT. Zimra Perkasa Solusindo. Providing B2B Supply & Structural Procurement Solutions.</p>
+    </footer>
+
+</body>
+</html>

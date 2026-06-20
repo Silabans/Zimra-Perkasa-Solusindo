@@ -64,22 +64,24 @@ h3 {
     letter-spacing: 0.05em;
 }
 
-/* Specifications List */
+/* Specifications List Container */
 ul {
     list-style-type: none;
-    background: #ffffff;
+    background: #ffffff !important;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
     padding: 1rem 1.5rem;
     margin-bottom: 2.5rem;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    height: auto !important; /* Forces layout box to grow with variants */
 }
 
 ul li {
     font-size: 1.05rem;
-    padding: 0.5rem 0;
+    padding: 0.75rem 0;
     border-bottom: 1px solid #edf2f7;
     display: flex;
+    align-items: center;
     justify-content: space-between;
 }
 
@@ -92,6 +94,47 @@ ul li strong {
     font-weight: 500;
 }
 
+/* Enhanced Variant Row Overrides */
+ul li.variant-row {
+    display: flex !important;
+    flex-direction: column !important; /* Default stacking for narrow views */
+    align-items: flex-start !important;
+    gap: 8px;
+    width: 100%;
+}
+
+ul li.variant-row label {
+    color: #718096;
+    font-weight: 500;
+}
+
+/* Completely Refreshed Selection Dropdown Box */
+.specifications select {
+    width: 100% !important;
+    max-width: 450px;
+    padding: 10px 14px !important;
+    font-size: 15px !important;
+    font-family: inherit;
+    background-color: #ffffff !important;
+    color: #1a202c !important; /* Legible dark slate text */
+    border: 1px solid #cbd5e0 !important; /* Clean gray bounding border */
+    border-radius: 6px !important;
+    cursor: pointer;
+    outline: none;
+    
+    /* Standard appearance anchor */
+    -webkit-appearance: select !important;
+    -moz-appearance: select !important;
+    appearance: select !important;
+}
+
+/* Dropdown Choice Item Color Locks */
+.specifications select option {
+    background-color: #ffffff !important;
+    color: #1a202c !important;
+    padding: 8px;
+}
+
 /* High-Conversion CTA Box */
 .cta-box {
     background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
@@ -100,7 +143,7 @@ ul li strong {
     padding: 2.5rem;
     text-align: center;
     box-shadow: 0 10px 15px -3px rgba(237, 137, 54, 0.1), 0 4px 6px -2px rgba(237, 137, 54, 0.05);
-    margin: 3rem;
+    margin: 3rem 0; /* Changed horizontal margin to 0 to stop layout blowouts */
 }
 
 .cta-box h3 {
@@ -143,10 +186,22 @@ ul li strong {
 }
 
 .separator {
-    margin-top: 4px
+    margin-top: 4px;
 }
 
-/* Responsive adjustments for phones */
+/* Responsive Media Queries spanning Desktop layouts down to smartphones */
+@media (min-width: 520px) {
+    ul li.variant-row {
+        flex-direction: row !important; /* Locks baseline horizontally side-by-side */
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+    
+    .specifications select {
+        width: 65% !important; /* Clean allocation across the width of the card box */
+    }
+}
+
 @media (max-width: 640px) {
     main {
         margin: 1.5rem auto;
@@ -163,6 +218,11 @@ ul li strong {
     }
     ul li {
         flex-direction: column;
+        align-items: flex-start;
         padding: 0.75rem 0;
+    }
+    /* Keeps standard options looking structured if compressed on mobile viewports */
+    ul li span {
+        margin-top: 4px;
     }
 }

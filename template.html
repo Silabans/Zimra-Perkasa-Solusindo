@@ -3,29 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buy {{ product_name }} in bulk| Zimra Perkasa Solusindo</title>
-    <meta name="description" content="Looking for {{ product_name }} ({{ size }})? Reliable B2B supply, fast delivery, and competitive quotes. Contact us today.">
+    <title>Buy {{ product_name }} in bulk | {{ city_string }} | Zimra Perkasa Solusindo</title>
+    <meta name="description" content="Looking for {{ product_name }}? Reliable B2B supply, fast delivery, and competitive quotes across {{ city_string }}. Contact us today.">
     <link rel="stylesheet" href="style.css">
-
-
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Product",
       "name": "{{ product_name }}",
-      "description": "High-quality {{ brand }} {{ category }} available for commercial supply in .",
+      "description": "High-quality {{ brand }} {{ category }} available for commercial supply in {{ city_string }}.",
       "brand": {
         "@type": "Brand",
         "name": "{{ brand }}"
-    },
+      },
       "offers": {
         "@type": "AggregateOffer",
         "priceCurrency": "IDR",
-        "areaServed": {schema_json},
+        "areaServed": {{ schema_json }},
         "seller": {
           "@type": "LocalBusiness",
-          "url": "https://zimra-perkasa-solusindo.pages.dev/{{ seller }}",
+          "url": "https://zimra-perkasa-solusindo.pages.dev/{{ seller }}.html",
           "name": "Zimra Perkasa Solusindo",
           "telephone": "+6285355283910",
           "email": "zimra.solusindo@gmail.com"
@@ -39,8 +37,8 @@
         <h1>PT. Zimra Perkasa Solusindo Logistics</h1>
     </header>
     <main>
-        <h2>{{ product_name }} — Commercial Supply in </h2>
-        <p>Need reliable procurement for <strong>{{ brand }} {{ category }}</strong>? We specialize in sourcing and delivering verified construction materials directly to your site.<strong></strong></p>
+        <h2>{{ product_name }} — Commercial Supply in {{ city_string }}</h2>
+        <p>Need reliable procurement for <strong>{{ brand }} {{ category }}</strong>? We specialize in sourcing and delivering verified construction materials directly to your site.</p>
         
         <section class="specifications">
             <h3>Specifications</h3>
@@ -55,8 +53,7 @@
             <h3>Get a B2B Quote</h3>
             <p>Don't pay standard retail markups. Give us your required quantities, and we'll draft a competitive commercial quote swiftly.</p>
             
-            <!-- Note: Ensure your backend templating engine URL-encodes these variables if they contain spaces -->
-            <a href="https://wa.me/6285355283910?text=Hi,%20I%20need%20a%20quote%20for%20{{ whatsapp_product }}" class="btn" target="_blank" rel="noopener">Request Quote via WhatsApp</a>
+            <a href="https://wa.me/6285355283910?text=Hi,%20I%20need%20a%20quote%20for%20{{ whatsapp_product }}%20in%20{{ city_string }}" class="btn" target="_blank" rel="noopener">Request Quote via WhatsApp</a>
             
             <div class="separator">OR</div>
             

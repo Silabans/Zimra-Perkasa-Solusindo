@@ -16,7 +16,7 @@
             <nav class="nav-links">
                 <a href="#directories">Product Directories</a>
                 <a href="#how-it-works">How We Work</a>
-                <a href="https://wa.me/yourwhatsappnumber" class="nav-cta">Direct Quote</a>
+                <a href="https://wa.me/6285355283910" class="nav-cta">Direct Quote</a>
             </nav>
         </div>
     </header>
@@ -27,7 +27,7 @@
             <p>We streamline procurement for contractors and engineering firms. Get bulk rates on premium fasteners, power tools, and specialized inserts without the retail markup friction.</p>
             <div class="hero-actions">
                 <a href="#directories" class="btn btn-primary">Browse Regional Stock</a>
-                <a href="https://wa.me/6583163439?text=Hi,%20I've%20got%20a%20Bill%20of%20Quantities%20ready%20for%20a%20quote." class="btn btn-secondary">Submit Bill of Quantities (BOQ)</a>
+                <a href="https://wa.me/6285355283910?text=Hi,%20I've%20got%20a%20Bill%20of%20Quantities%20ready%20for%20a%20quote." class="btn btn-secondary">Submit Bill of Quantities (BOQ)</a>
             </div>
         </div>
     </section>
@@ -58,40 +58,19 @@
             <p class="section-subtitle">Select your nearest regional construction hub to view catalog items and immediate delivery availability.</p>
             
             <div class="directory-grid">
+                {# This dynamic loop auto-generates columns for all 8+ categories found in the CSV #}
+                {% for category_name, products in categorized_products.items() %}
                 <div class="category-group">
-                    <h3> Consumables </h3>
+                    <h3> {{ category_name }} </h3>
                     <ul class="link-list">
-                        {% for consumable in consumables %}
+                        {% for product in products %}
                         <li>
-                            <a href= {{ consumable[1] }}>{{ consumable[0] }}</a>
+                            <a href="{{ product.url }}">{{ product.name }}</a>
                         </li>
                         {% endfor %}
                     </ul>
                 </div>
-
-
-                <div class="category-group">
-                    <h3> Power Tools </h3>
-                    <ul class="link-list">
-                        {% for powertool in powertools %}
-                        <li>
-                            <a href= {{ powertool[1] }}>{{ powertool[0] }}</a>
-                        </li>
-                        {% endfor %}
-                    </ul>
-                </div>
-
-
-                <div class="category-group">
-                    <h3> Fastening Systems </h3>
-                    <ul class="link-list">
-                        {% for fastening in fastenings %}
-                        <li>
-                            <a href= {{ fastening[1] }}>{{ fastening[0] }}</a>
-                        </li>
-                        {% endfor %}
-                    </ul>
-                </div>
+                {% endfor %}
             </div>
             
             <div class="seo-note">
